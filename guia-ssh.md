@@ -19,7 +19,8 @@ Al terminar tendrás un servidor al que podrás conectarte desde otro equipo, co
   - [4.3 Aplicar los cambios](#43-aplicar-los-cambios)
 - [5. Comprobación](#5-comprobación)
 - [6. Resolución de problemas](#6-resolución-de-problemas)
-- [7. Referencias](#7-referencias)
+- [7. Endurecimiento básico del servicio](#7-endurecimiento-básico-del-servicio)
+- [8. Referencias](#8-referencias)
 
 ---
 
@@ -185,7 +186,26 @@ sudo journalctl -u ssh -n 50
 
 ---
 
-## 7. Referencias
+## 7. Endurecimiento básico del servicio
+
+Con el servidor funcionando, conviene reducir su superficie de exposición. Estas son las medidas mínimas:
+
+- **Desactivar la autenticación por contraseña**, una vez comprobado que entras con clave.
+- **Limitar quién puede entrar** con `AllowUsers` o `AllowGroups`.
+- **Reducir el tiempo de gracia** de la autenticación con `LoginGraceTime 30`.
+- **Instalar `fail2ban`**, que bloquea temporalmente las direcciones que acumulan intentos fallidos.
+
+```bash
+sudo apt install fail2ban
+sudo systemctl enable --now fail2ban
+sudo fail2ban-client status sshd
+```
+
+> **Sobre cambiar el puerto:** mover SSH del 22 a otro puerto reduce el ruido de los escaneos automáticos, pero no es una medida de seguridad por sí misma: un escaneo completo lo encuentra igual. Hazlo si quieres los registros más limpios, no como sustituto de la autenticación por clave.
+
+---
+
+## 8. Referencias
 
 - [Documentación oficial de Ubuntu sobre OpenSSH](https://documentation.ubuntu.com/server/how-to/security/openssh-server/)
 - [Manual de OpenSSH](https://www.openssh.com/manual.html)
