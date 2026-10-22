@@ -18,6 +18,7 @@ Al terminar tendrás un servidor al que podrás conectarte desde otro equipo, co
   - [4.2 Autenticación por clave](#42-autenticación-por-clave)
   - [4.3 Aplicar los cambios](#43-aplicar-los-cambios)
 - [5. Comprobación](#5-comprobación)
+  - [5.1 Copiar ficheros por la misma conexión](#51-copiar-ficheros-por-la-misma-conexión)
 - [6. Resolución de problemas](#6-resolución-de-problemas)
 - [7. Endurecimiento básico del servicio](#7-endurecimiento-básico-del-servicio)
 - [8. Referencias](#8-referencias)
@@ -135,7 +136,7 @@ Se crean dos ficheros en `~/.ssh/`: la clave privada `id_ed25519`, que no sale n
 ssh-copy-id ramon@192.168.1.50
 ```
 
-Esto añade tu clave pública al fichero `~/.ssh/authorized_keys` del servidor.
+El comando añade tu clave pública al fichero `~/.ssh/authorized_keys` del servidor.
 
 ### 4.3 Aplicar los cambios
 
@@ -146,7 +147,7 @@ sudo sshd -t
 sudo systemctl restart ssh
 ```
 
-Si `sshd -t` no devuelve nada, la sintaxis es correcta.
+Si `sshd -t` no devuelve nada, la sintaxis es correcta. Recargar el servicio **no corta** las sesiones ya abiertas, así que puedes hacerlo sin miedo a quedarte fuera.
 
 ---
 
@@ -177,6 +178,16 @@ ssh -o BatchMode=yes ramon@192.168.1.50 exit
 ```
 
 Desde Windows, el cliente de OpenSSH viene incluido y se usa igual desde PowerShell. Si prefieres una herramienta gráfica, *PuTTY* sigue siendo la más extendida.
+
+### 5.1 Copiar ficheros por la misma conexión
+
+SSH no sirve solo para abrir sesiones: `scp` y `sftp` usan el mismo canal cifrado para mover ficheros.
+
+```bash
+scp informe.pdf ramon@192.168.1.50:/home/ramon/
+scp -r carpeta/ ramon@192.168.1.50:/home/ramon/
+sftp ramon@192.168.1.50
+```
 
 ---
 
