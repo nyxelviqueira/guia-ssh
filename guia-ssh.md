@@ -115,6 +115,9 @@ Estas son las directivas que más se usan:
 | `PubkeyAuthentication` | `yes` | Habilita la autenticación por clave |
 | `AllowUsers` | `ramon` | Restringe quién puede conectarse |
 | `MaxAuthTries` | `3` | Intentos fallidos antes de cortar |
+| `LoginGraceTime` | `30` | Segundos para completar la autenticación |
+| `X11Forwarding` | `no` | Desactiva el reenvío gráfico si no se usa |
+| `ClientAliveInterval` | `300` | Cierra sesiones inactivas |
 
 > **Importante:** no pongas `PasswordAuthentication no` hasta haber probado que entras con clave. Si no, te quedas fuera del servidor.
 
@@ -167,6 +170,14 @@ Comprueba además que el servicio escucha donde debe:
 sudo ss -tlnp | grep ssh
 ```
 
+Para comprobarlo sin abrir una sesión completa, basta con pedirle al servidor que se identifique:
+
+```bash
+ssh -o BatchMode=yes ramon@192.168.1.50 exit
+```
+
+Desde Windows, el cliente de OpenSSH viene incluido y se usa igual desde PowerShell. Si prefieres una herramienta gráfica, *PuTTY* sigue siendo la más extendida.
+
 ---
 
 ## 6. Resolución de problemas
@@ -177,6 +188,8 @@ sudo ss -tlnp | grep ssh
 | `Connection timed out` | El cortafuegos bloquea el puerto | `sudo ufw allow OpenSSH` |
 | `Permission denied (publickey)` | La clave no está en `authorized_keys` | Repetir `ssh-copy-id` |
 | `REMOTE HOST IDENTIFICATION HAS CHANGED` | Cambió la clave del servidor | Revisar `~/.ssh/known_hosts` |
+| `Too many authentication failures` | El cliente ofrece demasiadas claves | `ssh -o IdentitiesOnly=yes -i ruta_clave` |
+| `Bad owner or permissions` | Permisos incorrectos en `~/.ssh` | `chmod 700 ~/.ssh` y `chmod 600 ~/.ssh/authorized_keys` |
 
 Cuando nada de lo anterior aclare el problema, mira el registro del servidor:
 
