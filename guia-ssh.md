@@ -227,6 +227,21 @@ sudo fail2ban-client status sshd
 
 > **Sobre cambiar el puerto:** mover SSH del 22 a otro puerto reduce el ruido de los escaneos automáticos, pero no es una medida de seguridad por sí misma: un escaneo completo lo encuentra igual. Hazlo si quieres los registros más limpios, no como sustituto de la autenticación por clave.
 
+### 7.1 Revisar los accesos al servidor
+
+Conviene comprobar de vez en cuando quién se ha conectado y si hay intentos fallidos. En Ubuntu, los accesos quedan registrados por `systemd`:
+
+```bash
+sudo journalctl -u ssh --since today
+last -n 10
+```
+
+| Comando | Qué muestra | Cuándo usarlo |
+|---|---|---|
+| `journalctl -u ssh` | Registro completo del servicio | Investigar un fallo o un intento de acceso |
+| `last` | Últimas sesiones iniciadas | Comprobar quién entró y cuándo |
+| `who` | Usuarios conectados ahora | Ver sesiones abiertas en este momento |
+
 ---
 
 ## 8. Referencias
