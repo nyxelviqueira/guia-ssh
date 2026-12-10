@@ -261,3 +261,9 @@ Esta documentación se ha elaborado utilizando Markdown.
 
 El control de versiones se realiza mediante Git
 y el repositorio remoto se encuentra alojado en GitHub.
+
+## Próximas mejoras
+
+- Añadir la configuración de un cliente SSH en Windows con PuTTY.
+- Explicar cómo usar un archivo ~/.ssh/config con alias para varios servidores.
+- Añadir un apartado sobre túneles SSH y redirección de puertos.
