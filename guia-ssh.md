@@ -238,3 +238,10 @@ sudo fail2ban-client status sshd
 ---
 
 *Guía elaborada para la Actividad 2 del módulo Afondamento nas Competencias Profesionais. Ramón Viqueira Hierro, 2.º ASIR a distancia, curso 2026-2027.*
+
+## Información del proyecto
+
+Esta documentación se ha elaborado utilizando Markdown.
+
+El control de versiones se realiza mediante Git
+y el repositorio remoto se encuentra alojado en GitHub.
