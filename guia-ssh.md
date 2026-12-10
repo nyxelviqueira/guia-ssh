@@ -21,6 +21,7 @@ Al terminar tendrás un servidor al que podrás conectarte desde otro equipo, co
   - [5.1 Copiar ficheros por la misma conexión](#51-copiar-ficheros-por-la-misma-conexión)
 - [6. Resolución de problemas](#6-resolución-de-problemas)
 - [7. Endurecimiento básico del servicio](#7-endurecimiento-básico-del-servicio)
+  - [7.1 Revisar los accesos al servidor](#71-revisar-los-accesos-al-servidor)
 - [8. Referencias](#8-referencias)
 
 ---
